@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Wish Website 🎂</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --pink: #ff4f81;
+      --pink-dark: #d93b6b;
+      --soft-pink: #fff0f5;
+      --cream: #fff8f2;
+      --gold: #ffd166;
+      --text: #4a2d38;
+      --white: rgba(255, 255, 255, 0.75);
+      --shadow: 0 10px 30px rgba(255, 79, 129, 0.18);
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffe4ec, #fff3f7, #fff8f2);
+      color: var(--text);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    section {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.45);
+      box-shadow: var(--shadow);
+      border-radius: 28px;
+      padding: 30px 22px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 1s ease;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(255,255,255,0.35), transparent 70%);
+      top: -70px;
+      right: -70px;
+      border-radius: 50%;
+    }
+
+    .glass-card::after {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      background: radial-gradient(circle, rgba(255,209,102,0.18), transparent 70%);
+      bottom: -60px;
+      left: -60px;
+      border-radius: 50%;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(35px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 79, 129, 0.12);
+      color: var(--pink-dark);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .main-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 72px;
+      color: var(--pink-dark);
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .sub-title {
+      font-size: 20px;
+      font-weight: 500;
+      color: #7c5362;
+      margin-bottom: 18px;
+    }
+
+    .small-text {
+      font-size: 15px;
+      line-height: 1.8;
+      max-width: 720px;
+      margin: auto;
+      color: #5b3d49;
+    }
+
+    .emoji-bounce {
+      font-size: 60px;
+      margin: 16px 0;
+      display: inline-block;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .btn {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      padding: 14px 22px;
+      border-radius: 18px;
+      font-size: 15px;
+      font-weight: 600;
+      transition: 0.25s ease;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.08);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+      color: white;
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--pink-dark);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.03);
+    }
+
+    /* PAGE 2 */
+    .gallery-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 58px;
+      color: var(--pink-dark);
+      margin-bottom: 12px;
+    }
+
+    .gallery-sub {
+      font-size: 16px;
+      color: #755160;
+      margin-bottom: 28px;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .photo-card {
+      background: rgba(255,255,255,0.75);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transform: translateY(30px);
+      opacity: 0;
+      animation: reveal 0.9s forwards;
+    }
+
+    .photo-card:nth-child(1) { animation-delay: 0.2s; }
+    .photo-card:nth-child(2) { animation-delay: 0.4s; }
+    .photo-card:nth-child(3) { animation-delay: 0.6s; }
+    .photo-card:nth-child(4) { animation-delay: 0.8s; }
+    .photo-card:nth-child(5) { animation-delay: 1s; }
+    .photo-card:nth-child(6) { animation-delay: 1.2s; }
+
+    @keyframes reveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-caption {
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #6a4653;
+    }
+
+    /* PAGE 3 */
+    .wish-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 62px;
+      color: var(--pink-dark);
+      margin-bottom: 10px;
+    }
+
+    .wish-box {
+      max-width: 760px;
+      margin: 22px auto 0;
+      background: rgba(255,255,255,0.55);
+      border-radius: 24px;
+      padding: 24px 20px;
+      font-size: 16px;
+      line-height: 2;
+      color: #5b3d49;
+    }
+
+    .highlight {
+      color: var(--pink-dark);
+      font-weight: 600;
+    }
+
+    .final-note {
+      margin-top: 22px;
+      font-size: 14px;
+      color: #86616f;
+    }
+
+    /* Floating hearts */
+    .floating-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .float-item {
+      position: absolute;
+      bottom: -50px;
+      font-size: 20px;
+      animation: floatUp linear infinite;
+      opacity: 0.5;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      10% { opacity: 0.55; }
+      100% {
+        transform: translateY(-110vh) rotate(360deg) scale(1.3);
+        opacity: 0;
+      }
+    }
+
+    /* Confetti canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Music info section */
+    .source-box {
+      margin-top: 18px;
+      font-size: 13px;
+      color: #7d5c68;
+      background: rgba(255,255,255,0.45);
+      padding: 12px 14px;
+      border-radius: 16px;
+      line-height: 1.8;
+      text-align: left;
+    }
+
+    .source-box strong {
+      color: var(--pink-dark);
+    }
+
+    .nav-dots {
+      position: fixed;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .nav-dots a {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 79, 129, 0.4);
+      transition: 0.3s;
+    }
+
+    .nav-dots a:hover {
+      background: var(--pink-dark);
+      transform: scale(1.2);
+    }
+
+    @media (max-width: 900px) {
+      .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .main-title {
+        font-size: 58px;
+      }
+
+      .gallery-title,
+      .wish-title {
+        font-size: 50px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .photo-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-card img {
+        height: 300px;
+      }
+
+      .main-title {
+        font-size: 46px;
+      }
+
+      .gallery-title,
+      .wish-title {
+        font-size: 40px;
+      }
+
+      .sub-title {
+        font-size: 17px;
+      }
+
+      .small-text,
+      .wish-box {
+        font-size: 14px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .nav-dots {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Background -->
+  <div class="floating-bg" id="floatingBg"></div>
+
+  <!-- Confetti -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="happy_birthday.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <!-- Side Dots -->
+  <div class="nav-dots">
+    <a href="#page1"></a>
+    <a href="#page2"></a>
+    <a href="#page3"></a>
+  </div>
+
+  <!-- PAGE 1 -->
+  <section id="page1">
+    <div class="container">
+      <div class="glass-card">
+        <div class="badge">✨ A Little Surprise ✨</div>
+        <h1 class="main-title">This is for You</h1>
+        <p class="sub-title">A small birthday surprise made specially for someone very special 💖</p>
+
+        <div class="emoji-bounce">🎂</div>
+
+        <p class="small-text">
+          Today is all about celebrating <span class="highlight">you</span> — your smile, your charm, and the happiness you bring around.
+          So here’s a little birthday website made for one and only CHHAKU ✨
+        </p>
+
+        <div class="btn-group">
+          <a href="#page2" class="btn btn-primary">💗 See Memories</a>
+          <button class="btn btn-secondary" onclick="toggleMusic()">🎵 Play / Pause Music</button>
+          <button class="btn btn-primary" onclick="burstConfetti()">🎉 Celebrate</button>
+        </div>
+
+        <div class="source-box">
+          <strong></strong><br>
+    
+          <br><code></code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section id="page2">
+    <div class="container">
+      <div class="glass-card">
+        <h2 class="gallery-title">Beautiful Memories</h2>
+        <p class="gallery-sub">A few lovely moments, because today deserves something beautiful 💕</p>
+
+        <div class="photo-grid">
+          
+          <div class="photo-card">
+            <img src="20260405_180315.jpg" alt="Photo 1">
+            <div class="photo-caption">Pretty smile ✨</div>
+          </div>
+
+          <div class="photo-card">
+            <img src="20260405_180251.jpg" alt="Photo 2">
+            <div class="photo-caption">Golden moments 🌸</div>
+          </div>
+
+          <div class="photo-card">
+            <img src="20260405_180132.jpg" alt="Photo 3">
+            <div class="photo-caption">Soft elegance 💖</div>
+          </div>
+
+          <div class="photo-card">
+            <img src="20260405_180227.jpg" alt="Photo 4">
+            <div class="photo-caption">Pure happiness 🌷</div>
+          </div>
+
+          <div class="photo-card">
+            <img src="20260405_180053.jpg" alt="Photo 5">
+            <div class="photo-caption">Grace & glow ✨</div>
+          </div>
+
+          <div class="photo-card">
+            <img src="20260405_180159.jpg" alt="Photo 6">
+            <div class="photo-caption">Special always 💕</div>
+          </div>
+        </div>
+
+        <div class="btn-group" style="margin-top: 28px;">
+          <a href="#page1" class="btn btn-secondary">⬅ Back</a>
+          <a href="#page3" class="btn btn-primary">💌 Final Wish</a>
+        </div>
+
+        <div class="source-box">
+          <strong></strong><br>
+           <code></code> <br><br>
+
+          <strong></strong><br>
+          
+          <br><code></code><br>
+          <code></code><br>
+          <code</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3 -->
+  <section id="page3">
+    <div class="container">
+      <div class="glass-card">
+        <div class="badge">💖 Birthday Message 💖</div>
+        <h2 class="wish-title">Happy Birthday chhaku ji</h2>
+        <p class="sub-title">To the one who makes everything look a little more beautiful ✨</p>
+
+        <div class="wish-box">
+          <p>
+            <span class="highlight">Happy Birthday!</span><br>
+            Wishing you a day full of happiness, smiles, laughter, and beautiful moments.
+          </p>
+
+          <p>
+            You truly have a very special vibe, and today is the perfect day to celebrate everything that makes <span class="highlight">you</span> so lovely.
+          </p>
+
+          <p>
+            May this new year bring you success, peace, good memories, and all the little things that make life feel wonderful.
+          </p>
+
+          <p>
+            Keep smiling, keep shining, and keep being the amazing person you are. 🌸
+          </p>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="burstConfetti()">🎉 One More Celebration</button>
+          <a href="#page1" class="btn btn-secondary">💗 Start Again</a>
+        </div>
+
+        <p class="final-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    /* Floating background items */
+    const floatingBg = document.getElementById("floatingBg");
+    const symbols = ["💖", "💕", "🌸", "✨", "💗", "🎀"];
+
+    function createFloatItem() {
+      const item = document.createElement("div");
+      item.classList.add("float-item");
+      item.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+      item.style.left = Math.random() * 100 + "vw";
+      item.style.animationDuration = (5 + Math.random() * 7) + "s";
+      item.style.fontSize = (14 + Math.random() * 20) + "px";
+      item.style.opacity = Math.random() * 0.5 + 0.2;
+      floatingBg.appendChild(item);
+
+      setTimeout(() => item.remove(), 12000);
+    }
+
+    setInterval(createFloatItem, 500);
+
+    /* Music */
+    const bgMusic = document.getElementById("bgMusic");
+
+    function toggleMusic() {
+      if (bgMusic.paused) {
+        bgMusic.play();
+      } else {
+        bgMusic.pause();
+      }
+    }
+
+    /* Confetti */
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+
+    let W = canvas.width = window.innerWidth;
+    let H = canvas.height = window.innerHeight;
+
+    const confetti = [];
+    const confettiColors = ["#ff4f81", "#ffd166", "#ff85a1", "#ffc2d1", "#f72585", "#ffffff"];
+
+    function random(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    function createConfetti(x = Math.random() * W, y = Math.random() * H - H) {
+      return {
+        x,
+        y,
+        r: random(6, 10),
+        d: random(10, 25),
+        color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+        tilt: random(-10, 10),
+        tiltAngle: 0,
+        tiltAngleIncremental: random(0.03, 0.08),
+        speed: random(2, 5)
+      };
+    }
+
+    function initConfetti() {
+      for (let i = 0; i < 160; i++) {
+        confetti.push(createConfetti());
+      }
+    }
+
+    function drawConfetti() {
+      ctx.clearRect(0, 0, W, H);
+
+      confetti.forEach((c) => {
+        ctx.beginPath();
+        ctx.lineWidth = c.r / 2;
+        ctx.strokeStyle = c.color;
+        ctx.moveTo(c.x + c.tilt + c.r / 4, c.y);
+        ctx.lineTo(c.x + c.tilt, c.y + c.tilt + c.r / 4);
+        ctx.stroke();
+      });
+
+      updateConfetti();
+      requestAnimationFrame(drawConfetti);
+    }
+
+    function updateConfetti() {
+      confetti.forEach((c, i) => {
+        c.y += c.speed;
+        c.tiltAngle += c.tiltAngleIncremental;
+        c.tilt = Math.sin(c.tiltAngle) * 15;
+
+        if (c.y > H + 20) {
+          confetti[i] = createConfetti(Math.random() * W, -20);
+        }
+      });
+    }
+
+    function burstConfetti() {
+      for (let i = 0; i < 90; i++) {
+        confetti.push(createConfetti(random(W * 0.2, W * 0.8), random(-30, 50)));
+      }
+    }
+
+    window.addEventListener("resize", () => {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    });
+
+    initConfetti();
+    drawConfetti();
+
+    // Auto confetti on load
+    setTimeout(() => {
+      burstConfetti();
+    }, 800);
+  </script>
+
+</body>
+</html>
